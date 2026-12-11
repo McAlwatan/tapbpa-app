@@ -27,7 +27,7 @@ class OfficePanelProvider extends PanelProvider
             ->default()
             ->id('office')
             ->path('office')
-            ->login()
+            ->login(\App\Filament\Auth\PhoneLogin::class)
             ->colors([
                 'primary' => Color::Amber,
             ])

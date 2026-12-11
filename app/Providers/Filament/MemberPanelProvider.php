@@ -26,6 +26,7 @@ class MemberPanelProvider extends PanelProvider
         return $panel
             ->id('member')
             ->path('member')
+	    ->login(\App\Filament\Auth\PhoneLogin::class)
             ->colors([
                 'primary' => Color::Amber,
             ])
