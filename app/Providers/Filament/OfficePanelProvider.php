@@ -27,9 +27,12 @@ class OfficePanelProvider extends PanelProvider
             ->default()
             ->id('office')
             ->path('office')
-            ->login(\App\Filament\Auth\PhoneLogin::class)
+            ->brandName('TAPBPA')
+            ->brandLogo(asset('images/tapbpa-logo.png'))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(asset('images/tapbpa-logo.png'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Blue,
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
@@ -54,6 +57,7 @@ class OfficePanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                \App\Http\Middleware\EnsurePasswordChanged::class,
             ]);
     }
 }

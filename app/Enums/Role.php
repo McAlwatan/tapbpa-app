@@ -6,13 +6,20 @@ enum Role: string
 {
     case Mwenyekiti = 'mwenyekiti';
     case Katibu = 'katibu';
+    case KatibuMsaidizi = 'katibu_msaidizi';
     case MwekaHazina = 'mweka_hazina';
     case Promoter = 'promoter';
     case Agent = 'agent';
 
     public function isOffice(): bool
     {
-        return in_array($this, [self::Mwenyekiti, self::Katibu, self::MwekaHazina], true);
+        return in_array($this, [self::Mwenyekiti, self::Katibu, self::KatibuMsaidizi, self::MwekaHazina], true);
+    }
+
+    /** Only the two top officials can read the activity log (proposal, to be confirmed with the client). */
+    public function canViewAuditLog(): bool
+    {
+        return in_array($this, [self::Mwenyekiti, self::Katibu], true);
     }
 
     public function label(): string
@@ -20,6 +27,7 @@ enum Role: string
         return match ($this) {
             self::Mwenyekiti => 'Mwenyekiti',
             self::Katibu => 'Katibu',
+            self::KatibuMsaidizi => 'Katibu Msaidizi',
             self::MwekaHazina => 'Mweka Hazina',
             self::Promoter => 'Promota',
             self::Agent => 'Wakala',

@@ -26,9 +26,12 @@ class MemberPanelProvider extends PanelProvider
         return $panel
             ->id('member')
             ->path('member')
-	    ->login(\App\Filament\Auth\PhoneLogin::class)
+            ->brandName('TAPBPA')
+            ->brandLogo(asset('images/tapbpa-logo.png'))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(asset('images/tapbpa-logo.png'))
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Blue,
             ])
             ->discoverResources(in: app_path('Filament/Member/Resources'), for: 'App\Filament\Member\Resources')
             ->discoverPages(in: app_path('Filament/Member/Pages'), for: 'App\Filament\Member\Pages')
@@ -53,6 +56,7 @@ class MemberPanelProvider extends PanelProvider
             ])
             ->authMiddleware([
                 Authenticate::class,
+                \App\Http\Middleware\EnsurePasswordChanged::class,
             ]);
     }
 }

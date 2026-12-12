@@ -1,0 +1,31 @@
+/* TAPBPA look for the two dashboards: same fonts as the sign-in pages. */
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-800.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Public Sans";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/public-sans-var.woff2") format("woff2");
+}
+
+body,
+.fi-body,
+.fi-main {
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.fi-header-heading {
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 800;
+  font-size: 2.1rem;
+  letter-spacing: -0.005em;
+  color: #0b2a5b;
+}
+.dark .fi-header-heading { color: #fff; }
