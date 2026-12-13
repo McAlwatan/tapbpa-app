@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\Office\Resources\ActivityLogResource\Pages;
+namespace App\Filament\Resources\ActivityLogResource\Pages;
 
-use App\Filament\Office\Resources\ActivityLogResource;
+use App\Filament\Resources\ActivityLogResource;
 use Filament\Resources\Pages\ListRecords;
 
 class ListActivityLogs extends ListRecords

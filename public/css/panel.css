@@ -29,3 +29,76 @@ body,
   color: #0b2a5b;
 }
 .dark .fi-header-heading { color: #fff; }
+
+/* ---------- light mode: stripes and a blue edge, like the sign-in pages ---------- */
+html:not(.dark) .fi-body {
+  background-image: repeating-linear-gradient(90deg, #ffffff 0 56px, #eef4fc 56px 112px);
+}
+html:not(.dark) .fi-topbar {
+  border-bottom: 3px solid #1f6ccc;
+}
+
+/* ---------- welcome banner ---------- */
+.tp-welcome {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border: 1px solid #d3e0f2;
+  border-radius: 1rem;
+  background: #fff;
+  color: #10223f;
+  box-shadow: 0 24px 48px -36px rgba(11, 42, 91, 0.5);
+}
+.tp-welcome__text { padding: 1.5rem 1.75rem; }
+.tp-welcome__role {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: #e8f1fc;
+  color: #1757a8;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.tp-welcome h2 {
+  margin: 0 0 0.3rem;
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1.05;
+  color: #0b2a5b;
+}
+.tp-welcome p { margin: 0; color: #566882; }
+.tp-welcome p.tp-welcome__role { color: #1757a8; }
+.tp-welcome__art {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-width: 250px;
+  padding: 1rem 1.4rem;
+  overflow: hidden;
+  background: linear-gradient(162deg, #2575d6 0%, #1259b3 48%, #0b2a5b 100%);
+}
+.tp-welcome__art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.1) 0 30px, rgba(255, 255, 255, 0) 30px 60px);
+}
+.tp-welcome__art span {
+  position: relative;
+  font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 800;
+  font-size: 3.6rem;
+  line-height: 0.85;
+  color: #fff;
+}
+.dark .tp-welcome { background: #18181b; border-color: #27272a; color: #e4e4e7; box-shadow: none; }
+.dark .tp-welcome h2 { color: #fff; }
+.dark .tp-welcome p { color: #a1a1aa; }
+.dark .tp-welcome__role, .dark .tp-welcome p.tp-welcome__role { background: #1e3a5f; color: #93c5fd; }
+@media (max-width: 640px) {
+  .tp-welcome { grid-template-columns: 1fr; }
+  .tp-welcome__art { display: none; }
+}

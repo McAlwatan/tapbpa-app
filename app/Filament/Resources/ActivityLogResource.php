@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Filament\Office\Resources;
+namespace App\Filament\Resources;
 
-use App\Filament\Office\Resources\ActivityLogResource\Pages\ListActivityLogs;
+use App\Filament\Resources\ActivityLogResource\Pages\ListActivityLogs;
 use App\Models\ActivityLog;
+use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -14,6 +15,10 @@ use Illuminate\Support\Facades\Lang;
 class ActivityLogResource extends Resource
 {
     protected static ?string $model = ActivityLog::class;
+
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-clipboard-document-list';
+
+    protected static ?int $navigationSort = 90;
 
     public static function getNavigationLabel(): string
     {
@@ -93,7 +98,7 @@ class ActivityLogResource extends Resource
             ->filters([
                 SelectFilter::make('action')
                     ->label(__('portal.audit.what'))
-                    ->options(fn (): array => collect(['login', 'logout', 'login_failed', 'registered', 'password_changed'])
+                    ->options(fn (): array => collect(['login', 'logout', 'login_failed', 'registered', 'password_changed', 'fee_changed', 'setting_changed'])
                         ->mapWithKeys(fn (string $key) => [$key => $actionLabel($key)])
                         ->all()),
             ])

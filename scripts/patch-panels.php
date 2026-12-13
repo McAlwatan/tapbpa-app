@@ -51,6 +51,10 @@ foreach ($files as $file) {
         $notes[] = $n ? 'added name and logo' : 'WARNING: could not find ->colors([';
     }
 
+    // 5. Filament's demo cards are replaced by our own welcome banner.
+    $code = preg_replace('/^[ \t]*(?:Widgets\\\\)?(?:AccountWidget|FilamentInfoWidget)::class,\R/m', '', $code, -1, $n);
+    if ($n) { $notes[] = 'removed demo widgets'; }
+
     if ($code !== $original) {
         file_put_contents($file, $code);
     }

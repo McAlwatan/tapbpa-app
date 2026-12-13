@@ -4,10 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1f6ccc">
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme') || 'light';
+                var dark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+                if (dark) { document.documentElement.classList.add('dark'); }
+            } catch (e) {}
+        })();
+    </script>
     <title>@yield('title') | TAPBPA</title>
     <link rel="icon" type="image/png" href="{{ asset('images/tapbpa-logo.png') }}">
     <link rel="preload" href="{{ asset('fonts/barlow-condensed-800.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=5">
 </head>
 <body>
 <main class="stage">

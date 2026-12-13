@@ -22,6 +22,17 @@ enum Role: string
         return in_array($this, [self::Mwenyekiti, self::Katibu], true);
     }
 
+    /** Fees and payment details: the Mweka Hazina can read them, only the top two officials can change them. */
+    public function canViewFees(): bool
+    {
+        return in_array($this, [self::Mwenyekiti, self::Katibu, self::MwekaHazina], true);
+    }
+
+    public function canManageFees(): bool
+    {
+        return in_array($this, [self::Mwenyekiti, self::Katibu], true);
+    }
+
     public function label(): string
     {
         return match ($this) {

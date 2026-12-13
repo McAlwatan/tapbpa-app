@@ -45,6 +45,17 @@ class AppServiceProvider extends ServiceProvider
             );
         }
 
+        // Welcome banner at the top of each dashboard (replaces Filament's demo cards).
+        $top = $hook('CONTENT_START') ?? $hook('PAGE_START');
+        if ($top) {
+            FilamentView::registerRenderHook(
+                $top,
+                fn (): string => request()->routeIs('filament.*.pages.dashboard')
+                    ? view('components.panel-welcome')->render()
+                    : '',
+            );
+        }
+
         if ($headStart = $hook('HEAD_START')) {
             FilamentView::registerRenderHook(
                 $headStart,
@@ -76,7 +87,8 @@ class AppServiceProvider extends ServiceProvider
      */
     private function applyLocale(): void
     {
-        if ($this->app->runningInConsole()) {
+        // Skip for artisan commands (there is no browser), but not for tests.
+        if ($this->app->runningInConsole() && ! $this->app->runningUnitTests()) {
             return;
         }
 

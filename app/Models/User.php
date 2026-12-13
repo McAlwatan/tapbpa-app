@@ -21,6 +21,15 @@ class User extends Authenticatable implements FilamentUser
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    /**
+     * Starting values for a brand new user, so they are correct straight away
+     * and not only after the user has been loaded back from the database.
+     */
+    protected $attributes = [
+        'is_active' => true,
+        'must_change_password' => false,
+    ];
+
     protected function casts(): array
     {
         return [

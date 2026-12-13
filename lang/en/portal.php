@@ -81,6 +81,61 @@ return [
             'login_failed' => 'Failed sign-in attempt',
             'registered' => 'Account created',
             'password_changed' => 'Password changed',
+            'fee_changed' => 'Fee changed',
+            'setting_changed' => 'Payment details changed',
         ],
+    ],
+
+    'welcome' => [
+        'hello' => 'Welcome, :name',
+        'office_note' => 'New applications and payments waiting for you will appear here.',
+        'member_note' => 'Here you will see your account status, invoices and permits.',
+    ],
+
+    'theme' => [
+        'toggle' => 'Switch between light and dark',
+    ],
+
+    'fees' => [
+        'nav' => 'Fees',
+        'single' => 'Fee',
+        'fee' => 'Fee',
+        'amount' => 'Amount (TZS)',
+        'unit' => 'Charged per',
+        'payer' => 'Who pays',
+        'beneficiary' => 'Money goes to',
+        'active' => 'In use',
+        'not_set' => 'Not set',
+        'note' => 'Notes',
+        'name_sw' => 'Name (Swahili)',
+        'name_en' => 'Name (English)',
+        'helper' => 'Changes apply to new invoices only. Invoices already issued keep their original amount.',
+        'units' => [
+            'member' => 'member',
+            'member_year' => 'member per year',
+            'fight' => 'fight (BUTI)',
+            'boxer' => 'boxer',
+            'organisation' => 'extra organisation',
+            'trip' => 'trip',
+        ],
+        'payers' => [
+            'promoter' => 'Promoter',
+            'agent' => 'Agent',
+            'both' => 'Promoter and agent',
+        ],
+        'beneficiaries' => [
+            'tapbpa' => 'TAPBPA',
+            'bmt' => 'BMT',
+            'boxers_association' => 'Boxers association',
+        ],
+    ],
+
+    'settings' => [
+        'nav' => 'Payment details',
+        'single' => 'Setting',
+        'name' => 'Name',
+        'value' => 'Value',
+        'changed' => 'Last changed',
+        'not_set' => 'Not set',
     ],
 ];

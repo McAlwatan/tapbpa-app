@@ -376,3 +376,31 @@ fieldset.field legend { margin-bottom: 8px; }
   cursor: pointer;
 }
 .link-btn:hover { border-bottom-color: var(--royal-deep); }
+
+/* ---------- dark mode ---------- */
+html.dark { color-scheme: dark; --navy: #e8f1fc; --sky: #16253f; --line: #27385a; --ink: #e8eefb; --muted: #9db0cf; --danger: #ff8f86; }
+html.dark body {
+  background-color: #0a111f;
+  background-image: repeating-linear-gradient(90deg, #0a111f 0 56px, #0d1626 56px 112px);
+}
+html.dark .card { background: #0f1828; border-color: var(--line); box-shadow: 0 34px 70px -38px rgba(0, 0, 0, 0.85); }
+html.dark .field input[type="text"],
+html.dark .field input[type="tel"],
+html.dark .field input[type="password"] { background: #0a1220; }
+html.dark .field input:hover { border-color: #3a5282; }
+html.dark .field input:focus { background: #0c1527; }
+html.dark .field input::placeholder { color: #5f7396; }
+html.dark .choice .opt { background: #0a1220; }
+html.dark .choice:hover .opt { border-color: #3a5282; }
+html.dark .choice input:checked + .opt { background: var(--sky); }
+html.dark .switch a,
+html.dark .pw-toggle,
+html.dark .link-btn { color: #8fbdf7; }
+html.dark .switch a,
+html.dark .link-btn { border-bottom-color: rgba(143, 189, 247, 0.35); }
+html.dark .pw-toggle:hover { background: var(--sky); }
+html.dark .lang-corner .tp-lang,
+html.dark .lang-corner .tp-theme { background: rgba(15, 24, 40, 0.92); color: #cfe0fb; }
+html.dark .art { background: linear-gradient(162deg, #1f66c4 0%, #0f3f86 48%, #071a3a 100%); }
+
+.lang-corner .tp-theme { background: rgba(255, 255, 255, 0.92); color: var(--royal-deep); }

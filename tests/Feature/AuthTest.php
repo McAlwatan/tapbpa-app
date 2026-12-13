@@ -35,9 +35,19 @@ class AuthTest extends TestCase
 
     public function test_the_login_and_register_pages_open_in_both_languages(): void
     {
+        // Swahili is the default.
         $this->get('/login')->assertOk()->assertSee('Karibu tena');
-        $this->withCookie('lang', 'en')->get('/login')->assertOk()->assertSee('Welcome back');
         $this->get('/register')->assertOk();
+
+        app()->setLocale('en');
+        $this->get('/login')->assertOk()->assertSee('Welcome back');
+    }
+
+    public function test_the_language_switch_remembers_the_choice(): void
+    {
+        $this->get('/lang/en')->assertRedirect()->assertCookie('lang', 'en', false);
+        $this->get('/lang/sw')->assertRedirect()->assertCookie('lang', 'sw', false);
+        $this->get('/lang/fr')->assertNotFound();
     }
 
     public function test_office_staff_land_on_the_office_panel(): void

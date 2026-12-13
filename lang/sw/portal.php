@@ -81,6 +81,61 @@ return [
             'login_failed' => 'Jaribio la kuingia lililoshindwa',
             'registered' => 'Usajili wa akaunti',
             'password_changed' => 'Kubadilisha nenosiri',
+            'fee_changed' => 'Kubadilisha ada',
+            'setting_changed' => 'Kubadilisha taarifa za malipo',
         ],
+    ],
+
+    'welcome' => [
+        'hello' => 'Karibu, :name',
+        'office_note' => 'Maombi mapya na malipo yanayosubiri yataonekana hapa.',
+        'member_note' => 'Hapa utaona hali ya akaunti yako, ankara na vibali.',
+    ],
+
+    'theme' => [
+        'toggle' => 'Badilisha kati ya mwanga na giza',
+    ],
+
+    'fees' => [
+        'nav' => 'Ada na viwango',
+        'single' => 'Ada',
+        'fee' => 'Ada',
+        'amount' => 'Kiasi (TZS)',
+        'unit' => 'Inatozwa kwa',
+        'payer' => 'Anayelipa',
+        'beneficiary' => 'Anayepata fedha',
+        'active' => 'Inatumika',
+        'not_set' => 'Haijawekwa',
+        'note' => 'Maelezo',
+        'name_sw' => 'Jina (Kiswahili)',
+        'name_en' => 'Jina (Kiingereza)',
+        'helper' => 'Mabadiliko yanahusu ankara mpya tu. Ankara zilizokwisha tolewa zinabaki na kiasi chake cha awali.',
+        'units' => [
+            'member' => 'kila mwanachama',
+            'member_year' => 'kila mwanachama kwa mwaka',
+            'fight' => 'kila pambano (BUTI)',
+            'boxer' => 'kila bondia',
+            'organisation' => 'kila taasisi ya ziada',
+            'trip' => 'kila safari',
+        ],
+        'payers' => [
+            'promoter' => 'Promota',
+            'agent' => 'Wakala',
+            'both' => 'Promota na wakala',
+        ],
+        'beneficiaries' => [
+            'tapbpa' => 'TAPBPA',
+            'bmt' => 'BMT',
+            'boxers_association' => 'Chama cha wapiganaji',
+        ],
+    ],
+
+    'settings' => [
+        'nav' => 'Taarifa za malipo',
+        'single' => 'Mpangilio',
+        'name' => 'Jina',
+        'value' => 'Thamani',
+        'changed' => 'Ilibadilishwa',
+        'not_set' => 'Haijawekwa',
     ],
 ];
