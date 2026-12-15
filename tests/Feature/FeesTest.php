@@ -8,11 +8,13 @@ use App\Models\FeeType;
 use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\SignsIn;
 use Tests\TestCase;
 
 class FeesTest extends TestCase
 {
     use RefreshDatabase;
+    use SignsIn;
 
     private static int $counter = 500;
 
@@ -61,7 +63,7 @@ class FeesTest extends TestCase
     public function test_changing_a_fee_is_written_to_the_activity_log(): void
     {
         $katibu = $this->staff(Role::Katibu);
-        $this->actingAs($katibu);
+        $this->signedInAs($katibu);
 
         FeeType::where('code', 'registration')->firstOrFail()->update(['amount' => 300000]);
 
@@ -84,7 +86,7 @@ class FeesTest extends TestCase
 
     public function test_changing_a_payment_setting_is_logged(): void
     {
-        $this->actingAs($this->staff(Role::Mwenyekiti));
+        $this->signedInAs($this->staff(Role::Mwenyekiti));
 
         Setting::where('key', 'usd_rate')->firstOrFail()->update(['value' => '2650']);
 
@@ -96,19 +98,19 @@ class FeesTest extends TestCase
     {
         $fee = FeeType::firstOrFail();
 
-        $this->actingAs($this->staff(Role::Mwenyekiti))->get('/office/fee-types')->assertOk();
-        $this->actingAs($this->staff(Role::Katibu))->get("/office/fee-types/{$fee->id}/edit")->assertOk();
+        $this->signedInAs($this->staff(Role::Mwenyekiti))->get('/office/fee-types')->assertOk();
+        $this->signedInAs($this->staff(Role::Katibu))->get("/office/fee-types/{$fee->id}/edit")->assertOk();
 
         // The Mweka Hazina can read but not change.
-        $this->actingAs($this->staff(Role::MwekaHazina))->get('/office/fee-types')->assertOk();
-        $this->actingAs($this->staff(Role::MwekaHazina))->get("/office/fee-types/{$fee->id}/edit")->assertForbidden();
+        $this->signedInAs($this->staff(Role::MwekaHazina))->get('/office/fee-types')->assertOk();
+        $this->signedInAs($this->staff(Role::MwekaHazina))->get("/office/fee-types/{$fee->id}/edit")->assertForbidden();
 
         $setting = Setting::firstOrFail();
-        $this->actingAs($this->staff(Role::Mwenyekiti))->get('/office/settings')->assertOk();
-        $this->actingAs($this->staff(Role::Katibu))->get("/office/settings/{$setting->id}/edit")->assertOk();
-        $this->actingAs($this->staff(Role::MwekaHazina))->get("/office/settings/{$setting->id}/edit")->assertForbidden();
+        $this->signedInAs($this->staff(Role::Mwenyekiti))->get('/office/settings')->assertOk();
+        $this->signedInAs($this->staff(Role::Katibu))->get("/office/settings/{$setting->id}/edit")->assertOk();
+        $this->signedInAs($this->staff(Role::MwekaHazina))->get("/office/settings/{$setting->id}/edit")->assertForbidden();
 
-        $this->actingAs($this->staff(Role::KatibuMsaidizi))->get('/office/fee-types')->assertForbidden();
-        $this->actingAs($this->staff(Role::KatibuMsaidizi))->get('/office/settings')->assertForbidden();
+        $this->signedInAs($this->staff(Role::KatibuMsaidizi))->get('/office/fee-types')->assertForbidden();
+        $this->signedInAs($this->staff(Role::KatibuMsaidizi))->get('/office/settings')->assertForbidden();
     }
 }

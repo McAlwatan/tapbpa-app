@@ -55,6 +55,7 @@ class MemberPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
                 \App\Http\Middleware\EnsurePasswordChanged::class,
+                \App\Http\Middleware\EnsureMemberActive::class,
             ]);
     }
 }

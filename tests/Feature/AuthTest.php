@@ -6,11 +6,13 @@ use App\Enums\Role;
 use App\Models\ActivityLog;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Concerns\SignsIn;
 use Tests\TestCase;
 
 class AuthTest extends TestCase
 {
     use RefreshDatabase;
+    use SignsIn;
 
     private static int $counter = 0;
 
@@ -60,12 +62,12 @@ class AuthTest extends TestCase
         $this->assertAuthenticatedAs($user);
     }
 
-    public function test_members_land_on_the_member_panel_and_any_phone_format_works(): void
+    public function test_members_land_on_onboarding_and_any_phone_format_works(): void
     {
         $user = $this->makeUser(Role::Promoter, ['phone' => '0712345678']);
 
         $this->post('/login', ['phone' => '+255 712 345 678', 'password' => 'password123'])
-            ->assertRedirect('/member');
+            ->assertRedirect('/onboarding');
 
         $this->assertAuthenticatedAs($user);
     }
@@ -92,10 +94,10 @@ class AuthTest extends TestCase
 
     public function test_each_role_can_only_open_its_own_panel(): void
     {
-        $this->actingAs($this->makeUser(Role::Promoter))->get('/office')->assertForbidden();
-        $this->actingAs($this->makeUser(Role::Agent))->get('/office')->assertForbidden();
-        $this->actingAs($this->makeUser(Role::Mwenyekiti))->get('/member')->assertForbidden();
-        $this->actingAs($this->makeUser(Role::MwekaHazina))->get('/member')->assertForbidden();
+        $this->signedInAs($this->makeUser(Role::Promoter))->get('/office')->assertForbidden();
+        $this->signedInAs($this->makeUser(Role::Agent))->get('/office')->assertForbidden();
+        $this->signedInAs($this->makeUser(Role::Mwenyekiti))->get('/member')->assertForbidden();
+        $this->signedInAs($this->makeUser(Role::MwekaHazina))->get('/member')->assertForbidden();
     }
 
     public function test_registration_only_creates_promoters_and_agents(): void
@@ -106,7 +108,7 @@ class AuthTest extends TestCase
             'type' => 'agent',
             'password' => 'password123',
             'password_confirmation' => 'password123',
-        ])->assertRedirect('/member');
+        ])->assertRedirect('/onboarding');
 
         $user = User::where('phone', '+255755123456')->firstOrFail();
         $this->assertSame(Role::Agent, $user->role);
@@ -143,17 +145,17 @@ class AuthTest extends TestCase
     {
         $user = $this->makeUser(Role::Promoter, ['must_change_password' => true]);
 
-        $this->actingAs($user)->get('/member')->assertRedirect(route('password.change'));
+        $this->signedInAs($user)->get('/member')->assertRedirect(route('password.change'));
 
-        $this->actingAs($user)->post('/password/change', [
+        $this->signedInAs($user)->post('/password/change', [
             'password' => 'password123',
             'password_confirmation' => 'password123',
         ])->assertSessionHasErrors('password'); // same as the temporary one
 
-        $this->actingAs($user)->post('/password/change', [
+        $this->signedInAs($user)->post('/password/change', [
             'password' => 'my-own-secret-1',
             'password_confirmation' => 'my-own-secret-1',
-        ])->assertRedirect('/member');
+        ])->assertRedirect('/onboarding');
 
         $this->assertFalse($user->fresh()->must_change_password);
     }
@@ -171,7 +173,7 @@ class AuthTest extends TestCase
 
     public function test_only_the_top_officials_can_open_the_activity_log(): void
     {
-        $this->actingAs($this->makeUser(Role::Mwenyekiti))->get('/office/activity-logs')->assertOk();
-        $this->actingAs($this->makeUser(Role::KatibuMsaidizi))->get('/office/activity-logs')->assertForbidden();
+        $this->signedInAs($this->makeUser(Role::Mwenyekiti))->get('/office/activity-logs')->assertOk();
+        $this->signedInAs($this->makeUser(Role::KatibuMsaidizi))->get('/office/activity-logs')->assertForbidden();
     }
 }

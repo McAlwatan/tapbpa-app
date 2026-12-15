@@ -33,6 +33,12 @@ enum Role: string
         return in_array($this, [self::Mwenyekiti, self::Katibu], true);
     }
 
+    /** Reading applicants' uploaded documents (proposal, to be confirmed with the client). */
+    public function canViewMemberDocuments(): bool
+    {
+        return in_array($this, [self::Mwenyekiti, self::Katibu, self::KatibuMsaidizi], true);
+    }
+
     public function label(): string
     {
         return match ($this) {

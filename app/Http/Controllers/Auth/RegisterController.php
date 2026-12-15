@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
+use App\Models\MemberProfile;
 use App\Models\User;
 use App\Support\Audit;
 use App\Support\Home;
@@ -59,6 +60,8 @@ class RegisterController extends Controller
             'password' => $data['password'],
             'role' => Role::from($data['type']),
         ]);
+
+        MemberProfile::forUser($user);
 
         Auth::login($user);
         $request->session()->regenerate();

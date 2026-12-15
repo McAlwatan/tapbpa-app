@@ -3,7 +3,8 @@
 /*
  * One-time patch for the two Filament panel providers.
  * Run from the app folder:  php scripts/patch-panels.php
- * Safe to run more than once.
+ * Safe to run more than once. Each file is backed up as .bak and checked for
+ * syntax errors, and is restored automatically if anything looks wrong.
  */
 
 $files = [
@@ -11,28 +12,84 @@ $files = [
     'app/Providers/Filament/MemberPanelProvider.php',
 ];
 
+/** Insert a line (with the same indentation) after the first line that contains $needle. */
+function insertAfter(string $code, string $needle, string $newLine): array
+{
+    $lines = explode("\n", $code);
+
+    foreach ($lines as $i => $line) {
+        if (str_contains($line, $needle)) {
+            preg_match('/^[ \t]*/', $line, $m);
+            array_splice($lines, $i + 1, 0, [$m[0] . $newLine]);
+
+            return [implode("\n", $lines), true];
+        }
+    }
+
+    return [$code, false];
+}
+
+/** Insert lines (with the same indentation) before the first line that contains $needle. */
+function insertBefore(string $code, string $needle, array $newLines): array
+{
+    $lines = explode("\n", $code);
+
+    foreach ($lines as $i => $line) {
+        if (str_contains($line, $needle)) {
+            preg_match('/^[ \t]*/', $line, $m);
+            array_splice($lines, $i, 0, array_map(fn ($l) => $m[0] . $l, $newLines));
+
+            return [implode("\n", $lines), true];
+        }
+    }
+
+    return [$code, false];
+}
+
+/** Remove every line that contains one of the needles. */
+function removeLines(string $code, array $needles): array
+{
+    $count = 0;
+    $kept = [];
+
+    foreach (explode("\n", $code) as $line) {
+        foreach ($needles as $needle) {
+            if (str_contains($line, $needle)) {
+                $count++;
+                continue 2;
+            }
+        }
+        $kept[] = $line;
+    }
+
+    return [implode("\n", $kept), $count];
+}
+
 foreach ($files as $file) {
     if (! is_file($file)) {
-        echo "SKIP  $file (not found)\n";
+        echo "SKIP   $file (not found)\n";
         continue;
     }
 
-    $code = file_get_contents($file);
-    $original = $code;
+    $original = file_get_contents($file);
+    $code = $original;
     $notes = [];
+    $isMember = str_contains($file, 'MemberPanelProvider');
 
     // 1. The old Filament login page is gone; /login is now our own page.
-    $code = preg_replace('/^[ \t]*->login\(\\\\App\\\\Filament\\\\Auth\\\\PhoneLogin::class\)\R/m', '', $code, -1, $n);
+    [$code, $n] = removeLines($code, ['PhoneLogin::class']);
     if ($n) { $notes[] = 'removed old login page'; }
 
-    // 2. Make people with a temporary password choose their own first.
+    // 2. People with a temporary password must choose their own first.
     if (! str_contains($code, 'EnsurePasswordChanged')) {
-        $code = preg_replace(
-            '/^([ \t]*)Authenticate::class,\R/m',
-            "$1Authenticate::class,\n$1\\App\\Http\\Middleware\\EnsurePasswordChanged::class,\n",
-            $code, 1, $n
-        );
-        $notes[] = $n ? 'added password-change check' : 'WARNING: could not find Authenticate::class';
+        [$code, $ok] = insertAfter($code, 'Authenticate::class,', '\App\Http\Middleware\EnsurePasswordChanged::class,');
+        $notes[] = $ok ? 'added password-change check' : 'WARNING: could not find Authenticate::class';
+    }
+
+    // 2b. Only active members reach the member dashboard; the rest go to onboarding.
+    if ($isMember && ! str_contains($code, 'EnsureMemberActive')) {
+        [$code, $ok] = insertAfter($code, 'EnsurePasswordChanged::class,', '\App\Http\Middleware\EnsureMemberActive::class,');
+        $notes[] = $ok ? 'added active-member check' : 'WARNING: could not add active-member check';
     }
 
     // 3. TAPBPA blue instead of Filament's default amber.
@@ -43,23 +100,40 @@ foreach ($files as $file) {
 
     // 4. Name, logo and favicon.
     if (! str_contains($code, 'brandName(')) {
-        $code = preg_replace(
-            '/^([ \t]*)->colors\(\[/m',
-            "$1->brandName('TAPBPA')\n$1->brandLogo(asset('images/tapbpa-logo.png'))\n$1->brandLogoHeight('2.5rem')\n$1->favicon(asset('images/tapbpa-logo.png'))\n$1->colors([",
-            $code, 1, $n
-        );
-        $notes[] = $n ? 'added name and logo' : 'WARNING: could not find ->colors([';
+        [$code, $ok] = insertBefore($code, '->colors([', [
+            "->brandName('TAPBPA')",
+            "->brandLogo(asset('images/tapbpa-logo.png'))",
+            "->brandLogoHeight('2.5rem')",
+            "->favicon(asset('images/tapbpa-logo.png'))",
+        ]);
+        $notes[] = $ok ? 'added name and logo' : 'WARNING: could not find ->colors([';
     }
 
     // 5. Filament's demo cards are replaced by our own welcome banner.
-    $code = preg_replace('/^[ \t]*(?:Widgets\\\\)?(?:AccountWidget|FilamentInfoWidget)::class,\R/m', '', $code, -1, $n);
+    [$code, $n] = removeLines($code, ['AccountWidget::class,', 'FilamentInfoWidget::class,']);
     if ($n) { $notes[] = 'removed demo widgets'; }
 
-    if ($code !== $original) {
-        file_put_contents($file, $code);
+    if ($code === $original) {
+        echo "OK     $file (already up to date)\n";
+        continue;
     }
 
-    echo ($notes ? 'PATCH ' : 'OK    ') . "$file" . ($notes ? ': ' . implode(', ', $notes) : ' (already up to date)') . "\n";
+    if (trim($code) === '' || ! str_contains($code, 'class ')) {
+        echo "ABORT  $file (result looked wrong, file left untouched)\n";
+        continue;
+    }
+
+    copy($file, $file . '.bak');
+    file_put_contents($file, $code);
+
+    exec('php -l ' . escapeshellarg($file) . ' 2>&1', $out, $rc);
+    if ($rc !== 0) {
+        copy($file . '.bak', $file);
+        echo "ABORT  $file (syntax check failed, original restored)\n";
+        continue;
+    }
+
+    echo 'PATCH  ' . $file . ': ' . implode(', ', $notes) . "\n";
 }
 
 if (is_file('app/Filament/Auth/PhoneLogin.php')) {
