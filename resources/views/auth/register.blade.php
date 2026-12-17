@@ -39,11 +39,11 @@
             <legend>{{ __('portal.register.i_am') }}</legend>
             <div class="choices">
                 <label class="choice">
-                    <input type="radio" name="type" value="promoter" @checked(old('type') === 'promoter') required>
+                    <input type="radio" name="type" value="promoter" @checked(old('type', request('type')) === 'promoter') required>
                     <span class="opt"><b>{{ __('portal.register.promoter') }}</b><small>{{ __('portal.register.promoter_hint') }}</small></span>
                 </label>
                 <label class="choice">
-                    <input type="radio" name="type" value="agent" @checked(old('type') === 'agent')>
+                    <input type="radio" name="type" value="agent" @checked(old('type', request('type')) === 'agent')>
                     <span class="opt"><b>{{ __('portal.register.agent') }}</b><small>{{ __('portal.register.agent_hint') }}</small></span>
                 </label>
             </div>

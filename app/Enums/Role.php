@@ -33,10 +33,21 @@ enum Role: string
         return in_array($this, [self::Mwenyekiti, self::Katibu], true);
     }
 
-    /** Reading applicants' uploaded documents (proposal, to be confirmed with the client). */
+    /** Reading applicants' uploaded documents and opening the review queue. */
     public function canViewMemberDocuments(): bool
     {
         return in_array($this, [self::Mwenyekiti, self::Katibu, self::KatibuMsaidizi], true);
+    }
+
+    public function canViewApplications(): bool
+    {
+        return $this->canViewMemberDocuments();
+    }
+
+    /** Approving, sending back for correction, or rejecting membership applications (Katibu & Mwenyekiti). */
+    public function canReviewApplications(): bool
+    {
+        return in_array($this, [self::Mwenyekiti, self::Katibu], true);
     }
 
     public function label(): string

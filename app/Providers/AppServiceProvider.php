@@ -41,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
         if ($headEnd = $hook('HEAD_END')) {
             FilamentView::registerRenderHook(
                 $headEnd,
-                fn (): string => '<link rel="stylesheet" href="' . asset('css/panel.css') . '?v=1">',
+                fn (): string => '<link rel="stylesheet" href="' . asset('css/panel.css') . '?v=3">',
             );
         }
 

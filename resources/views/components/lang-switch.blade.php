@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="{{ asset('css/lang-switch.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/lang-switch.css') }}?v=3">
 <div class="tp-controls">
     <nav class="tp-lang" aria-label="{{ __('portal.lang_label') }}">
         <a href="{{ url('/lang/sw') }}" lang="sw" hreflang="sw" aria-current="{{ app()->getLocale() === 'sw' ? 'true' : 'false' }}">SW</a>

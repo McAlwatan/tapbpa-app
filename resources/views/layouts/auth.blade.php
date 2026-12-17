@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#1f6ccc">
+    <meta name="theme-color" content="#0f0f0f">
     <script>
         (function () {
             try {
@@ -16,7 +16,7 @@
     <title>@yield('title') | TAPBPA</title>
     <link rel="icon" type="image/png" href="{{ asset('images/tapbpa-logo.png') }}">
     <link rel="preload" href="{{ asset('fonts/barlow-condensed-800.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=7">
 </head>
 <body>
 <main class="stage">

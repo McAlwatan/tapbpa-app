@@ -98,7 +98,7 @@ class ActivityLogResource extends Resource
             ->filters([
                 SelectFilter::make('action')
                     ->label(__('portal.audit.what'))
-                    ->options(fn (): array => collect(['login', 'logout', 'login_failed', 'registered', 'password_changed', 'fee_changed', 'setting_changed', 'application_submitted'])
+                    ->options(fn (): array => collect(['login', 'logout', 'login_failed', 'registered', 'password_changed', 'fee_changed', 'setting_changed', 'application_submitted', 'application_approved', 'application_needs_correction', 'application_rejected'])
                         ->mapWithKeys(fn (string $key) => [$key => $actionLabel($key)])
                         ->all()),
             ])

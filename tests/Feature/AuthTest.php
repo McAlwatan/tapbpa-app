@@ -32,7 +32,31 @@ class AuthTest extends TestCase
     {
         $this->get('/office')->assertRedirect(route('login'));
         $this->get('/member')->assertRedirect(route('login'));
-        $this->get('/')->assertRedirect(route('login'));
+    }
+
+    public function test_the_landing_page_opens_at_root_in_both_languages(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Ngumi za kulipwa,')
+            ->assertSee(route('login'))
+            ->assertSee(route('register'))
+            ->assertSee('280,000 TZS');
+
+        app()->setLocale('en');
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Professional boxing,')
+            ->assertSee(route('login'))
+            ->assertSee(route('register'));
+    }
+
+    public function test_signed_in_users_can_still_view_the_landing_page(): void
+    {
+        $this->signedInAs($this->makeUser(Role::Promoter))
+            ->get('/')
+            ->assertOk()
+            ->assertSee('/onboarding');
     }
 
     public function test_the_login_and_register_pages_open_in_both_languages(): void

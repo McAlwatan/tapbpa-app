@@ -7,15 +7,33 @@ use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Middleware\EnsurePasswordChanged;
+use App\Models\FeeType;
+use App\Models\Setting;
 use App\Support\Home;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Schema;
 
-// The front door: signed-in people go to their dashboard, everyone else to the login page.
+// Public landing page at / with portal overview, fees, and sign-in/register links.
 Route::get('/', function () {
-    return auth()->check()
-        ? redirect(Home::for(auth()->user()))
-        : redirect()->route('login');
-});
+    $fees = Schema::hasTable('fee_types')
+        ? FeeType::where('is_active', true)->whereNotNull('amount')->orderBy('id')->get()
+        : collect();
+
+    $bankName = null;
+    $bankAccountName = null;
+    if (Schema::hasTable('settings')) {
+        $bankName = Setting::where('key', 'bank_name')->value('value');
+        $bankAccountName = Setting::where('key', 'bank_account_name')->value('value');
+    }
+
+    return view('landing', [
+        'fees' => $fees,
+        'registrationFee' => $fees->firstWhere('code', 'registration')?->amount,
+        'bankName' => $bankName,
+        'bankAccountName' => $bankAccountName,
+        'dashboardUrl' => auth()->check() ? Home::for(auth()->user()) : null,
+    ]);
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');

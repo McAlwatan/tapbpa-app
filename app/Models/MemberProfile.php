@@ -3,8 +3,11 @@
 namespace App\Models;
 
 use App\Enums\MemberStatus;
+use App\Support\Audit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class MemberProfile extends Model
 {
@@ -30,6 +33,11 @@ class MemberProfile extends Model
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(MemberDocument::class, 'user_id', 'user_id');
     }
 
     /** Every member has one profile, created the first time it is needed. */
@@ -70,5 +78,70 @@ class MemberProfile extends Model
         }
 
         return $missing;
+    }
+
+    /** Approve the application (marks Approved — awaiting payment; M7 invoice hooks in here). */
+    public function approve(User $reviewer, ?string $note = null): void
+    {
+        $cleanNote = filled($note) ? trim($note) : null;
+
+        $this->forceFill([
+            'status' => MemberStatus::Approved,
+            'reviewed_by' => $reviewer->id,
+            'reviewed_at' => now(),
+            'approved_at' => now(),
+            'review_note' => $cleanNote,
+        ])->save();
+
+        Audit::record('application_approved', $cleanNote ?? 'Application approved', $this, [
+            'applicant_id' => $this->user_id,
+            'note' => $cleanNote,
+        ], $reviewer);
+    }
+
+    /** Send the application back to the applicant with a required correction note. */
+    public function requestCorrection(User $reviewer, string $note): void
+    {
+        $cleanNote = trim($note);
+
+        $this->forceFill([
+            'status' => MemberStatus::NeedsCorrection,
+            'reviewed_by' => $reviewer->id,
+            'reviewed_at' => now(),
+            'review_note' => $cleanNote,
+        ])->save();
+
+        Audit::record('application_needs_correction', $cleanNote, $this, [
+            'applicant_id' => $this->user_id,
+            'note' => $cleanNote,
+        ], $reviewer);
+    }
+
+    /** Reject the application with a written reason. */
+    public function reject(User $reviewer, string $note): void
+    {
+        $cleanNote = trim($note);
+
+        $this->forceFill([
+            'status' => MemberStatus::Rejected,
+            'reviewed_by' => $reviewer->id,
+            'reviewed_at' => now(),
+            'review_note' => $cleanNote,
+        ])->save();
+
+        Audit::record('application_rejected', $cleanNote, $this, [
+            'applicant_id' => $this->user_id,
+            'note' => $cleanNote,
+        ], $reviewer);
+    }
+
+    /** Full submission and review history for this application from the activity log. */
+    public function decisionHistory(): Collection
+    {
+        return ActivityLog::with('user')
+            ->where('subject_type', static::class)
+            ->where('subject_id', $this->id)
+            ->orderByDesc('created_at')
+            ->get();
     }
 }
