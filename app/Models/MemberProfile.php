@@ -93,6 +93,11 @@ class MemberProfile extends Model
             'review_note' => $cleanNote,
         ])->save();
 
+        $this->loadMissing('user');
+        if ($this->user) {
+            Invoice::issueFor($this->user, 'registration');
+        }
+
         Audit::record('application_approved', $cleanNote ?? 'Application approved', $this, [
             'applicant_id' => $this->user_id,
             'note' => $cleanNote,

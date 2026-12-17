@@ -7,7 +7,7 @@
     <meta name="description" content="{{ __('portal.landing.description') }}">
     <title>TAPBPA | {{ __('portal.landing.title') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/tapbpa-logo.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=5">
+    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=7">
 </head>
 <body>
 

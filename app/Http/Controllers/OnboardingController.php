@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\MemberStatus;
 use App\Models\DocumentType;
 use App\Models\MemberDocument;
+use App\Models\Invoice;
 use App\Models\MemberProfile;
 use App\Support\Audit;
 use Illuminate\Http\RedirectResponse;
@@ -54,6 +55,7 @@ class OnboardingController extends Controller
             ],
             'editable' => $status->isEditable(),
             'note' => $profile->review_note,
+            'registrationInvoice' => Invoice::where('user_id', $user->id)->whereHas('feeType', fn ($q) => $q->where('code', 'registration'))->latest()->first(),
             'values' => [
                 'brela_number' => $profile->brela_number,
                 'bmt_number' => $profile->bmt_number,

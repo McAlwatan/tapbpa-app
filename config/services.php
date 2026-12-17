@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'clickpesa' => [
+        'mode' => env('CLICKPESA_MODE', 'sandbox'),
+        'base_url' => env('CLICKPESA_BASE_URL', 'https://api.clickpesa.com'),
+        'client_id' => env('CLICKPESA_CLIENT_ID'),
+        'api_key' => env('CLICKPESA_API_KEY'),
+        'webhook_secret' => env('CLICKPESA_WEBHOOK_SECRET'),
+    ],
 ];

@@ -50,6 +50,19 @@ enum Role: string
         return in_array($this, [self::Mwenyekiti, self::Katibu], true);
     }
 
+
+    /** Viewing invoices, payment submissions, and financial ledgers. */
+    public function canViewPayments(): bool
+    {
+        return in_array($this, [self::Mwenyekiti, self::Katibu, self::MwekaHazina], true);
+    }
+
+    /** Only the Mweka Hazina can confirm or reject manual payment submissions. */
+    public function canVerifyPayments(): bool
+    {
+        return $this === self::MwekaHazina;
+    }
+
     public function label(): string
     {
         return match ($this) {

@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LanguageController;
+use App\Http\Controllers\ClickPesaWebhookController;
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Middleware\EnsurePasswordChanged;
 use App\Models\FeeType;
@@ -64,3 +66,18 @@ Route::middleware(['auth', EnsurePasswordChanged::class])->group(function () {
 Route::post('/logout', [LoginController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
+
+
+// Public receipt verification & ClickPesa payment webhook.
+Route::get('/verify/{token}', [InvoiceController::class, 'verify'])->name('invoices.verify');
+Route::post('/webhooks/clickpesa', ClickPesaWebhookController::class)->name('webhooks.clickpesa');
+
+// Member & finance invoice screens (Pay, ClickPesa USSD push, manual slip fallback, printable receipt).
+Route::middleware(['auth', EnsurePasswordChanged::class])->group(function () {
+    Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
+    Route::post('/invoices/{invoice}/ussd', [InvoiceController::class, 'pushUssd'])->name('invoices.ussd');
+    Route::post('/invoices/{invoice}/sandbox-pay', [InvoiceController::class, 'simulateSandboxPay'])->name('invoices.sandbox_pay');
+    Route::post('/invoices/{invoice}/manual', [InvoiceController::class, 'submitManualSlip'])->name('invoices.manual');
+    Route::get('/invoices/{invoice}/receipt', [InvoiceController::class, 'receipt'])->name('invoices.receipt');
+    Route::get('/payments/{payment}/slip', [InvoiceController::class, 'slip'])->name('payments.slip');
+});

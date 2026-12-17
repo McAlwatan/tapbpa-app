@@ -31,7 +31,7 @@ class MemberPanelProvider extends PanelProvider
             ->brandLogoHeight('2.5rem')
             ->favicon(asset('images/tapbpa-logo.png'))
             ->colors([
-                'primary' => Color::Neutral,
+                'primary' => Color::Blue,
             ])
             ->discoverResources(in: app_path('Filament/Member/Resources'), for: 'App\Filament\Member\Resources')
             ->discoverPages(in: app_path('Filament/Member/Pages'), for: 'App\Filament\Member\Pages')

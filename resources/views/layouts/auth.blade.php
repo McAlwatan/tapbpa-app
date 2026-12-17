@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0f0f0f">
+    <meta name="theme-color" content="#1f6ccc">
     <script>
         (function () {
             try {
@@ -16,7 +16,7 @@
     <title>@yield('title') | TAPBPA</title>
     <link rel="icon" type="image/png" href="{{ asset('images/tapbpa-logo.png') }}">
     <link rel="preload" href="{{ asset('fonts/barlow-condensed-800.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=9">
 </head>
 <body>
 <main class="stage">
@@ -59,6 +59,20 @@
             var show = input.type === 'password';
             input.type = show ? 'text' : 'password';
             btn.textContent = show ? btn.dataset.hide : btn.dataset.show;
+        });
+    });
+
+    document.querySelectorAll('form').forEach(function (form) {
+        var clickedBtn = null;
+        form.querySelectorAll('button[type="submit"], button:not([type])').forEach(function (btn) {
+            btn.addEventListener('click', function () { clickedBtn = btn; });
+        });
+        form.addEventListener('submit', function () {
+            var btn = clickedBtn || form.querySelector('button[type="submit"], .btn');
+            if (btn && !btn.classList.contains('is-loading')) {
+                btn.classList.add('is-loading');
+                btn.setAttribute('aria-busy', 'true');
+            }
         });
     });
 </script>

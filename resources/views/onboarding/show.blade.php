@@ -41,7 +41,7 @@
             @endif
         </div>
     @elseif ($status === 'approved')
-        <div class="notice notice--ok"><b>{{ __('portal.onboarding.approved_heading') }}</b><p>{{ __('portal.onboarding.approved_text') }}</p></div>
+        <div class="notice notice--ok"><b>{{ __('portal.onboarding.approved_heading') }}</b><p>{{ __('portal.onboarding.approved_text') }}</p>@if(!empty($registrationInvoice))<p style="margin-top:10px;"><a href="{{ route('invoices.show', $registrationInvoice) }}" class="btn" style="display:inline-flex;padding:0 20px;height:44px;text-decoration:none;">{{ __('portal.invoices.pay_now') }} ({{ number_format($registrationInvoice->amount) }} TZS)</a></p>@endif</div>
     @elseif ($status === 'payment_pending')
         <div class="notice"><b>{{ __('portal.onboarding.pending_heading') }}</b><p>{{ __('portal.onboarding.pending_text') }}</p></div>
     @endif
