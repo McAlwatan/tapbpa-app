@@ -3,39 +3,47 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegisterController;
-use App\Http\Controllers\DocumentController;
-use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\ClickPesaWebhookController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\FightPermitController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\OnboardingController;
+use App\Http\Controllers\SupportController;
+use App\Http\Controllers\WebsiteController;
 use App\Http\Middleware\EnsurePasswordChanged;
-use App\Models\FeeType;
-use App\Models\Setting;
-use App\Support\Home;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 
-// Public landing page at / with portal overview, fees, and sign-in/register links.
-Route::get('/', function () {
-    $fees = Schema::hasTable('fee_types')
-        ? FeeType::where('is_active', true)->whereNotNull('amount')->orderBy('id')->get()
-        : collect();
+// Public multi-page TAPBPA website (tapbpa.co.tz & dev.tapbpa.co.tz).
+Route::get('/', [WebsiteController::class, 'home'])->name('home');
+Route::get('/about', [WebsiteController::class, 'about'])->name('site.about');
+Route::get('/members', [WebsiteController::class, 'members'])->name('site.members');
+Route::get('/events', [WebsiteController::class, 'events'])->name('site.events');
+Route::get('/events/{event:slug}', [WebsiteController::class, 'eventShow'])->name('site.events.show');
+Route::get('/news', [WebsiteController::class, 'news'])->name('site.news');
+Route::get('/news/{newsPost:slug}', [WebsiteController::class, 'newsShow'])->name('site.news.show');
+Route::get('/gallery', [WebsiteController::class, 'gallery'])->name('site.gallery');
+Route::get('/contact', [WebsiteController::class, 'contact'])->name('site.contact');
+Route::post('/contact', [WebsiteController::class, 'submitContact'])
+    ->middleware('throttle:6,1')
+    ->name('site.contact.store');
 
-    $bankName = null;
-    $bankAccountName = null;
-    if (Schema::hasTable('settings')) {
-        $bankName = Setting::where('key', 'bank_name')->value('value');
-        $bankAccountName = Setting::where('key', 'bank_account_name')->value('value');
-    }
+// Convenience alias for staff/CMS admin login.
 
-    return view('landing', [
-        'fees' => $fees,
-        'registrationFee' => $fees->firstWhere('code', 'registration')?->amount,
-        'bankName' => $bankName,
-        'bankAccountName' => $bankAccountName,
-        'dashboardUrl' => auth()->check() ? Home::for(auth()->user()) : null,
-    ]);
-})->name('home');
+// Donations, Sponsors & Leadership/Patrons/Advisory Board (M12 & PUB-01..PUB-04).
+Route::get('/donate', [SupportController::class, 'donate'])->name('site.donate');
+Route::post('/donate', [SupportController::class, 'storeDonation'])->middleware('throttle:6,1')->name('site.donate.store');
+Route::get('/donate/track/{token}', [SupportController::class, 'trackDonation'])->name('site.donate.track');
+Route::post('/donate/track/{token}/slip', [SupportController::class, 'submitDonationSlip'])->middleware('throttle:6,1')->name('site.donate.slip');
+
+Route::get('/sponsors', [SupportController::class, 'sponsors'])->name('site.sponsors');
+Route::post('/sponsors', [SupportController::class, 'storeSponsor'])->middleware('throttle:6,1')->name('site.sponsors.store');
+Route::get('/sponsors/track/{token}', [SupportController::class, 'trackSponsor'])->name('site.sponsors.track');
+Route::post('/sponsors/track/{token}/slip', [SupportController::class, 'submitSponsorSlip'])->middleware('throttle:6,1')->name('site.sponsors.slip');
+
+Route::get('/leadership', [SupportController::class, 'leadership'])->name('site.leadership');
+
+Route::redirect('/admin', '/office')->name('site.admin');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'show'])->name('login');
@@ -67,9 +75,9 @@ Route::post('/logout', [LoginController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
 
-
 // Public receipt verification & ClickPesa payment webhook.
 Route::get('/verify/{token}', [InvoiceController::class, 'verify'])->name('invoices.verify');
+Route::get('/permits/verify/{permitNumber}', [FightPermitController::class, 'verify'])->name('fights.permit.verify');
 Route::post('/webhooks/clickpesa', ClickPesaWebhookController::class)->name('webhooks.clickpesa');
 
 // Member & finance invoice screens (Pay, ClickPesa USSD push, manual slip fallback, printable receipt).
@@ -80,4 +88,5 @@ Route::middleware(['auth', EnsurePasswordChanged::class])->group(function () {
     Route::post('/invoices/{invoice}/manual', [InvoiceController::class, 'submitManualSlip'])->name('invoices.manual');
     Route::get('/invoices/{invoice}/receipt', [InvoiceController::class, 'receipt'])->name('invoices.receipt');
     Route::get('/payments/{payment}/slip', [InvoiceController::class, 'slip'])->name('payments.slip');
+    Route::get('/fights/{fightNight}/permit', [FightPermitController::class, 'show'])->name('fights.permit');
 });

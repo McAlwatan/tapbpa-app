@@ -7,7 +7,7 @@
     <meta name="description" content="{{ __('portal.landing.description') }}">
     <title>TAPBPA | {{ __('portal.landing.title') }}</title>
     <link rel="icon" type="image/png" href="{{ asset('images/tapbpa-logo.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=7">
+    <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=14">
 </head>
 <body>
 
@@ -110,7 +110,26 @@
             </div>
         </div>
 
-        <h1 class="wordmark-full"><span>TAPBPA<sup>®</sup></span></h1>
+        <h1 class="wordmark-full"><span><i>T</i><i>A</i><i>P</i><i>B</i><i>P</i><i>A</i><sup>&reg;</sup></span></h1>
+
+        <div class="hero__index">
+            <div class="hero__index-cell">
+                <small>01 / {{ $isEn ? 'REGISTRATION' : 'USAJILI' }}</small>
+                <span>NSC 12961 &middot; BMT</span>
+            </div>
+            <div class="hero__index-cell">
+                <small>02 / {{ $isEn ? 'ENTRY FEE' : 'ADA YA USAJILI' }}</small>
+                <span>{{ $registrationFee ? number_format($registrationFee) . ' TZS' : '280,000 TZS' }}</span>
+            </div>
+            <div class="hero__index-cell">
+                <small>03 / {{ $isEn ? 'OFFICIAL BANK' : 'BENKI RASMI' }}</small>
+                <span>CRDB Bank &middot; TAPBPA</span>
+            </div>
+            <a href="#fees" class="hero__index-cell">
+                <small>04 / {{ $isEn ? 'FEE SCHEDULE' : 'ORODHA YA ADA' }}</small>
+                <span>{{ $isEn ? 'View All Fees' : 'Tazama Ada Zote' }} &darr;</span>
+            </a>
+        </div>
     </div>
 </section>
 
@@ -520,7 +539,7 @@
                 </div>
             </div>
 
-            <div class="ftr__wm" aria-hidden="true">TAPBPA<sup>®</sup></div>
+            <div class="ftr__wm" data-wm-hit aria-hidden="true"><span class="wm-ch">T</span><span class="wm-ch">A</span><span class="wm-ch">P</span><span class="wm-ch">B</span><span class="wm-ch wm-hit-p">P</span><span class="wm-ch wm-hit-a">A</span><sup class="wm-hit-r">&reg;</sup></div>
 
             <div class="ftr__bottom">
                 <span>{{ __('portal.footer') }}</span>
@@ -530,6 +549,6 @@
     </footer>
 </main>
 
-<script src="{{ asset('js/landing.js') }}?v=5" defer></script>
+<script src="{{ asset('js/landing.js') }}?v=6" defer></script>
 </body>
 </html>

@@ -72,4 +72,9 @@ class User extends Authenticatable implements FilamentUser
             default => false,
         };
     }
+
+    public function promotionOrganisations(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PromotionOrganisation::class);
+    }
 }

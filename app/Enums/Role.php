@@ -50,7 +50,6 @@ enum Role: string
         return in_array($this, [self::Mwenyekiti, self::Katibu], true);
     }
 
-
     /** Viewing invoices, payment submissions, and financial ledgers. */
     public function canViewPayments(): bool
     {
@@ -61,6 +60,12 @@ enum Role: string
     public function canVerifyPayments(): bool
     {
         return $this === self::MwekaHazina;
+    }
+
+    /** Managing public website news, events/fights, gallery, and contact messages. */
+    public function canManageWebsite(): bool
+    {
+        return in_array($this, [self::Mwenyekiti, self::Katibu, self::KatibuMsaidizi], true);
     }
 
     public function label(): string

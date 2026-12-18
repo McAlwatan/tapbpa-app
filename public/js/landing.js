@@ -166,4 +166,28 @@
       }
     });
   });
+
+  /* 7. Footer wordmark elastic punch hit */
+  var wms = document.querySelectorAll('[data-wm-hit]');
+  if (wms.length && !reduced) {
+    function triggerHit(el) {
+      el.classList.remove('is-hit');
+      void el.offsetWidth;
+      el.classList.add('is-hit');
+    }
+    if ('IntersectionObserver' in window) {
+      var wmObs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            triggerHit(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      wms.forEach(function (el) {
+        wmObs.observe(el);
+        el.addEventListener('mouseenter', function () { triggerHit(el); });
+        el.addEventListener('click', function () { triggerHit(el); });
+      });
+    }
+  }
 })();
