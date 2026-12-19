@@ -5,7 +5,9 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ClickPesaWebhookController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\BoxerTripController;
 use App\Http\Controllers\FightPermitController;
+use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\OnboardingController;
@@ -89,4 +91,7 @@ Route::middleware(['auth', EnsurePasswordChanged::class])->group(function () {
     Route::get('/invoices/{invoice}/receipt', [InvoiceController::class, 'receipt'])->name('invoices.receipt');
     Route::get('/payments/{payment}/slip', [InvoiceController::class, 'slip'])->name('payments.slip');
     Route::get('/fights/{fightNight}/permit', [FightPermitController::class, 'show'])->name('fights.permit');
+    Route::get('/trips/{boxerTrip}/confirmation', [BoxerTripController::class, 'confirmation'])->name('trips.confirmation');
+    Route::get('/office/reports/payments.csv', [ReportExportController::class, 'paymentsCsv'])->name('reports.payments.csv');
+    Route::get('/office/reports/pass-on.csv', [ReportExportController::class, 'passOnCsv'])->name('reports.pass_on.csv');
 });

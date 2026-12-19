@@ -19,6 +19,8 @@ class Invoice extends Model
     {
         return [
             'amount' => 'integer',
+            'exchange_rate_usd' => 'decimal:2',
+            'amount_usd' => 'decimal:2',
             'status' => InvoiceStatus::class,
             'due_at' => 'datetime',
             'paid_at' => 'datetime',
@@ -51,6 +53,29 @@ class Invoice extends Model
      *
      * @return array<string, int>
      */
+
+    /**
+     * PAY-15 / BR-13 / DAT-02: Lock Mweka Hazina's USD/TZS exchange rate onto a foreign invoice
+     * and store USD amount with exact 2 decimal places.
+     */
+    public function applyForeignUsd(?float $rate = null): self
+    {
+        $lockedRate = $rate;
+        if (! $lockedRate) {
+            $settingRate = Setting::where('key', 'usd_tzs_rate')->value('value');
+            $lockedRate = is_numeric($settingRate) && (float) $settingRate > 0 ? (float) $settingRate : 2650.00;
+        }
+
+        $usd = round(((float) $this->amount) / $lockedRate, 2);
+
+        $this->forceFill([
+            'exchange_rate_usd' => number_format($lockedRate, 2, '.', ''),
+            'amount_usd' => number_format($usd, 2, '.', ''),
+        ])->save();
+
+        return $this->fresh();
+    }
+
     public function receiverBreakdown(): array
     {
         $lines = $this->relationLoaded('lines') ? $this->lines : $this->lines()->get();
@@ -258,6 +283,12 @@ class Invoice extends Model
             if ($locked->invoice_type === 'fight_night') {
                 $fightNight = FightNight::where('invoice_id', $locked->id)->first();
                 $fightNight?->issuePermit($actor);
+            }
+
+            // BOX-04: Auto-confirm boxer trip abroad once its invoice is confirmed paid.
+            if ($locked->invoice_type === 'boxer_trip') {
+                $trip = BoxerTrip::where('invoice_id', $locked->id)->first();
+                $trip?->issueConfirmation($actor);
             }
 
             Audit::record('payment_confirmed', $receipt . ' · ' . $locked->reference, $locked, [
