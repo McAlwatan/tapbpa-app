@@ -185,6 +185,32 @@ class InvoiceController extends Controller
     }
 
     /** Public receipt verification page (exposes only validity, receipt #, name, purpose, and date). */
+
+    /** Public /verify lookup page so visiting /verify without a token lets anyone enter RCP-..., PRM-..., or a token. */
+    public function verifyLookup(Request $request)
+    {
+        $code = trim((string) $request->query('code', ''));
+        if ($code !== '') {
+            if (str_starts_with(strtoupper($code), 'PRM-')) {
+                return redirect()->route('fights.permit.verify', strtoupper($code));
+            }
+
+            $invoice = Invoice::where('verify_token', $code)
+                ->orWhere('receipt_number', strtoupper($code))
+                ->orWhere('reference', strtoupper($code))
+                ->first();
+
+            if ($invoice) {
+                return redirect()->route('invoices.verify', $invoice->verify_token);
+            }
+        }
+
+        return view('website.verify-lookup', [
+            'code' => $code,
+            'dashboardUrl' => auth()->check() ? \App\Support\Home::for(auth()->user()) : null,
+        ]);
+    }
+
     public function verify(string $token): View
     {
         $invoice = Invoice::with(['user', 'feeType'])

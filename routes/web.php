@@ -78,6 +78,7 @@ Route::post('/logout', [LoginController::class, 'destroy'])
     ->name('logout');
 
 // Public receipt verification & ClickPesa payment webhook.
+Route::get('/verify', [InvoiceController::class, 'verifyLookup'])->name('invoices.verify.lookup');
 Route::get('/verify/{token}', [InvoiceController::class, 'verify'])->name('invoices.verify');
 Route::get('/permits/verify/{permitNumber}', [FightPermitController::class, 'verify'])->name('fights.permit.verify');
 Route::post('/webhooks/clickpesa', ClickPesaWebhookController::class)->name('webhooks.clickpesa');
