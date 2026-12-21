@@ -38,6 +38,12 @@ class ViewMemberApplication extends ViewRecord
             ->keyBy('document_type_id');
 
         return [
+            Action::make('markBrelaVerified')
+                ->label('Mark BRELA Verified')
+                ->color('info')
+                ->visible(fn (): bool => (auth()->user()?->role->canViewApplications() ?? false) && filled($this->record->brela_number) && blank($this->record->brela_verified_at))
+                ->requiresConfirmation()
+                ->action(fn () => $this->record->markBrelaVerified(auth()->user())),
             'profile' => $profile,
             'documentTypes' => $types,
             'uploads' => $uploads,

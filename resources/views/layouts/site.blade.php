@@ -150,7 +150,7 @@
             </div>
 
             <div class="ftr__col">
-                <span>S.L.P. 7064, Keko B</span>
+                <span>S.L.P. 105880, Keko B</span>
                 <span>Dar es Salaam, Tanzania</span>
                 <span>NSC 12961 &middot; @tapbpa_tz</span>
                 <span>tapbpa.co.tz</span>

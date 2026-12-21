@@ -1,4 +1,44 @@
 <x-filament-panels::page>
+@php
+    $brelaDups = $record->duplicateBrelaMatches();
+@endphp
+<div style="margin: 14px 0; padding: 14px 16px; border: 1px solid #93c5fd; background: #eff6ff; color: #0f172a;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div>
+            <div style="font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#1d4ed8;">
+                BRELA Registry Verification (ORS)
+            </div>
+            <div style="font-size:14px; margin-top:4px;">
+                BRELA No.: <strong>{{ $record->brela_number ?: '—' }}</strong>
+                &nbsp;&middot;&nbsp;
+                Type: <strong>{{ $record->brela_entity_type === 'company' ? 'Company (Cap 212)' : 'Business Name (Cap 213)' }}</strong>
+                @if ($record->brela_verified_at)
+                    &nbsp;&middot;&nbsp;
+                    <span style="color:#15803d; font-weight:700;">✓ Verified {{ $record->brela_verified_at->format('d M Y H:i') }}</span>
+                @endif
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            @if (filled($record->brela_number))
+                <button type="button" onclick="navigator.clipboard?.writeText('{{ $record->brela_number }}'); this.textContent='Copied!';"
+                    style="background:#0f172a; color:#fff; border:0; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer;">
+                    Copy No.
+                </button>
+            @endif
+            <a href="https://ors.brela.go.tz/orsreg/searchbusinesspublic" target="_blank" rel="noopener"
+                style="background:#1f6ccc; color:#fff; padding:7px 12px; font-size:12px; font-weight:600; text-decoration:none;">
+                Verify on BRELA ORS ↗
+            </a>
+        </div>
+    </div>
+    @if ($brelaDups->isNotEmpty())
+        <div style="margin-top:10px; padding:8px 10px; border:1px solid #dc2626; background:#fef2f2; color:#991b1b; font-size:13px;">
+            <strong>Duplicate BRELA Warning (ONB-13):</strong> This BRELA number is also used by:
+            {{ $brelaDups->map(fn($d) => $d->user?->name)->filter()->implode(', ') }}
+        </div>
+    @endif
+</div>
+
     <div class="tp-review-grid">
         <section class="tp-review-box">
             <h3>{{ __('portal.review.applicant_details') }}</h3>

@@ -31,7 +31,7 @@
                     </div>
                     <div class="contact-info-row">
                         <small>{{ $isEn ? 'Postal Address' : 'Sanduku la Posta' }}</small>
-                        <p>P.O. Box 7064, Dar es Salaam (S.L.P. 7064)</p>
+                        <p>P.O. Box 105880, Dar es Salaam (S.L.P. 105880)</p>
                     </div>
                     <div class="contact-info-row">
                         <small>{{ $isEn ? 'Registration' : 'Usajili Rasmi' }}</small>

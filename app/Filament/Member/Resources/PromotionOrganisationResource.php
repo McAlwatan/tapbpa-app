@@ -10,6 +10,7 @@ use App\Models\PromotionOrganisation;
 use BackedEnum;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -65,8 +66,14 @@ class PromotionOrganisationResource extends Resource
             TextInput::make('co_founder_name')
                 ->label(app()->getLocale() === 'en' ? 'Co-Founder Name (optional)' : 'Mwanzilishi Mwenza (hiari)')
                 ->maxLength(255),
+            Select::make('brela_entity_type')
+                ->label('BRELA Entity Type')
+                ->options(['business_name' => 'Business Name (Cap 213)', 'company' => 'Company (Cap 212)'])
+                ->default('business_name')
+                ->required(),
             TextInput::make('brela_number')
                 ->label('BRELA Registration No.')
+                ->placeholder('e.g. 541570')
                 ->required()
                 ->maxLength(100),
             TextInput::make('bmt_number')

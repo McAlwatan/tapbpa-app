@@ -22,6 +22,7 @@ class MemberProfile extends Model
             'submitted_at' => 'datetime',
             'reviewed_at' => 'datetime',
             'approved_at' => 'datetime',
+            'brela_verified_at' => 'datetime',
         ];
     }
 
@@ -147,6 +148,39 @@ class MemberProfile extends Model
             ->where('subject_type', static::class)
             ->where('subject_id', $this->id)
             ->orderByDesc('created_at')
+            ->get();
+    }
+
+    public function brelaVerifier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'brela_verified_by');
+    }
+
+    /** Record that an official verified this applicant's BRELA number on ors.brela.go.tz. */
+    public function markBrelaVerified(User $by): void
+    {
+        $this->forceFill([
+            'brela_verified_at' => now(),
+            'brela_verified_by' => $by->id,
+        ])->save();
+
+        Audit::record('brela_verified', (string) $this->brela_number, $this, [
+            'member_user_id' => $this->user_id,
+            'brela_number' => $this->brela_number,
+            'brela_entity_type' => $this->brela_entity_type,
+        ], $by);
+    }
+
+    /** ONB-13: Find any other member profiles sharing the exact same BRELA number. */
+    public function duplicateBrelaMatches(): Collection
+    {
+        if (blank($this->brela_number)) {
+            return collect();
+        }
+
+        return static::with('user:id,name')
+            ->where('id', '!=', $this->id)
+            ->where('brela_number', trim((string) $this->brela_number))
             ->get();
     }
 }

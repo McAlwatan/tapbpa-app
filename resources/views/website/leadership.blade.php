@@ -41,9 +41,9 @@
                 <div class="card-grid-3">
                     @foreach ($list as $person)
                     <div class="ed-card">
-                        <div class="ed-card__img" style="display:flex; align-items:center; justify-content:center; background:#141414;">
+                        <div class="ed-card__img" style="display:flex; align-items:center; justify-content:center; background:#141414; aspect-ratio:4/4;">
                             @if ($person->photoUrl())
-                                <img src="{{ $person->photoUrl() }}" alt="{{ $person->name }}" loading="lazy">
+                                <img src="{{ $person->photoUrl() }}?v=2" alt="{{ $person->name }}" loading="lazy" style="object-position: center top;">
                             @else
                                 <div style="color:rgba(242,242,242,0.35); font-size:44px; font-weight:600; letter-spacing:-0.04em;">
                                     {{ collect(explode(' ', $person->name))->map(fn($w) => mb_substr($w, 0, 1))->take(2)->implode('') }}

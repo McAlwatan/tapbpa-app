@@ -17,6 +17,7 @@ class PromotionOrganisation extends Model
         return [
             'reviewed_at' => 'datetime',
             'approved_at' => 'datetime',
+            'brela_verified_at' => 'datetime',
         ];
     }
 
@@ -31,6 +32,7 @@ class PromotionOrganisation extends Model
             ) {
                 $org->status = 'pending';
                 $org->approved_at = null;
+                if ($org->isDirty('brela_number')) { $org->brela_verified_at = null; $org->brela_verified_by = null; }
                 $org->office_note = 'BRELA/BMT registration number updated — awaiting re-approval.';
 
                 Audit::record('org_reapproval_required', $org->name, $org, [
@@ -107,5 +109,24 @@ class PromotionOrganisation extends Model
             'rejected' => $isEn ? 'Rejected' : 'Imekataliwa',
             default => $isEn ? 'Pending Review' : 'Inasubiri Uhakiki',
         };
+    }
+
+    public function brelaVerifier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'brela_verified_by');
+    }
+
+    public function markBrelaVerified(User $by): void
+    {
+        $this->forceFill([
+            'brela_verified_at' => now(),
+            'brela_verified_by' => $by->id,
+        ])->save();
+
+        Audit::record('brela_verified', $this->name . ' (' . $this->brela_number . ')', $this, [
+            'promoter_id' => $this->user_id,
+            'brela_number' => $this->brela_number,
+            'brela_entity_type' => $this->brela_entity_type,
+        ], $by);
     }
 }

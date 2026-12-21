@@ -8,6 +8,7 @@ use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Resources\Resource;
+use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -60,7 +61,8 @@ class PromotionOrganisationResource extends Resource
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('user.name')->label('Promoter')->searchable()->sortable(),
                 TextColumn::make('founder_name')->label('Founder')->searchable(),
-                TextColumn::make('brela_number')->label('BRELA'),
+                TextColumn::make('brela_number')->label('BRELA')->copyable(),
+                IconColumn::make('brela_verified_at')->label('BRELA OK')->boolean(),
                 TextColumn::make('bmt_number')->label('BMT')->placeholder('—'),
                 TextColumn::make('status')
                     ->badge()
@@ -82,6 +84,16 @@ class PromotionOrganisationResource extends Resource
                 ]),
             ])
             ->recordActions([
+                Action::make('openBrela')
+                    ->label('Verify on BRELA ↗')
+                    ->color('info')
+                    ->url('https://ors.brela.go.tz/orsreg/searchbusinesspublic', shouldOpenInNewTab: true),
+                Action::make('markBrelaVerified')
+                    ->label('Mark BRELA Verified')
+                    ->color('success')
+                    ->visible(fn (PromotionOrganisation $record): bool => (auth()->user()?->role->canViewApplications() ?? false) && blank($record->brela_verified_at))
+                    ->requiresConfirmation()
+                    ->action(fn (PromotionOrganisation $record) => $record->markBrelaVerified(auth()->user())),
                 Action::make('approve')
                     ->label(app()->getLocale() === 'en' ? 'Approve' : 'Idhinisha')
                     ->color('success')
