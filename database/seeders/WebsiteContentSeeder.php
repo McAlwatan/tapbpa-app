@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\Event;
 use App\Models\GalleryItem;
 use App\Models\NewsPost;
+use App\Models\PublicProfile;
 use App\Models\Setting;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Schema;
@@ -208,6 +209,118 @@ class WebsiteContentSeeder extends Seeder
 
         foreach ($gallery as $data) {
             GalleryItem::firstOrCreate(['title' => $data['title']], $data);
+        }
+
+        // Seed Current Executive Committee (2026-2030) and Local Patrons (Walezi).
+        if (Schema::hasTable('public_profiles')) {
+            $profiles = [
+                [
+                    'group_type' => 'current_leader',
+                    'sort_order' => 1,
+                    'name' => 'Samwel Sumwa',
+                    'role_sw' => 'Mwenyekiti',
+                    'role_en' => 'Chairperson',
+                    'years_served' => '2026–2030',
+                    'bio_sw' => 'Mwenyekiti mpya wa Chama cha Wakuzaji na Mawakala wa Ngumi za Kulipwa Tanzania (TAPBPA) kwa kipindi cha uongozi cha 2026–2030, akiongoza mageuzi ya uwazi, usajili na vibali vya kidijitali, na kukuza hadhi ya ngumi za kulipwa ndani na nje ya Tanzania.',
+                    'bio_en' => 'Elected to lead the Tanzania Association of Professional Boxing Promoters and Agents (TAPBPA) for the 2026–2030 term, championing transparent governance, modern digital licensing, and stronger international pathways for Tanzanian professional boxing.',
+                    'photo_path' => 'profiles/chairman.jpg',
+                    'is_published' => true,
+                ],
+                [
+                    'group_type' => 'current_leader',
+                    'sort_order' => 2,
+                    'name' => 'Priscilla Mollel',
+                    'role_sw' => 'Katibu Mkuu',
+                    'role_en' => 'General Secretary',
+                    'years_served' => '2026–2030',
+                    'bio_sw' => null,
+                    'bio_en' => null,
+                    'photo_path' => 'profiles/katibu-mkuu.jpg',
+                    'is_published' => true,
+                ],
+                [
+                    'group_type' => 'current_leader',
+                    'sort_order' => 3,
+                    'name' => 'Kaike Siraju',
+                    'role_sw' => 'Naibu Katibu',
+                    'role_en' => 'Deputy Secretary',
+                    'years_served' => '2026–2030',
+                    'bio_sw' => null,
+                    'bio_en' => null,
+                    'photo_path' => 'profiles/katibu-msaidizi.jpg',
+                    'is_published' => true,
+                ],
+                [
+                    'group_type' => 'current_leader',
+                    'sort_order' => 4,
+                    'name' => 'Abdul Salim',
+                    'role_sw' => 'Mweka Hazina',
+                    'role_en' => 'Treasurer',
+                    'years_served' => '2026–2030',
+                    'bio_sw' => null,
+                    'bio_en' => null,
+                    'photo_path' => 'profiles/mweka-hazina.jpg',
+                    'is_published' => true,
+                ],
+                [
+                    'group_type' => 'current_leader',
+                    'sort_order' => 5,
+                    'name' => 'Said S. Hoffu',
+                    'role_sw' => 'Mjumbe wa Kamati Kuu',
+                    'role_en' => 'Executive Committee Member',
+                    'years_served' => '2026–2030',
+                    'bio_sw' => null,
+                    'bio_en' => null,
+                    'photo_path' => 'profiles/mjumbe-1.jpg',
+                    'is_published' => true,
+                ],
+                [
+                    'group_type' => 'current_leader',
+                    'sort_order' => 6,
+                    'name' => 'Siah D. Mosha',
+                    'role_sw' => 'Mjumbe wa Kamati Kuu',
+                    'role_en' => 'Executive Committee Member',
+                    'years_served' => '2026–2030',
+                    'bio_sw' => null,
+                    'bio_en' => null,
+                    'photo_path' => 'profiles/mjumbe-2.jpg',
+                    'is_published' => true,
+                ],
+                [
+                    'group_type' => 'current_leader',
+                    'sort_order' => 7,
+                    'name' => 'Latifah O. Jabir',
+                    'role_sw' => 'Mjumbe wa Kamati Kuu',
+                    'role_en' => 'Executive Committee Member',
+                    'years_served' => '2026–2030',
+                    'bio_sw' => null,
+                    'bio_en' => null,
+                    'photo_path' => 'profiles/mjumbe-3.jpg',
+                    'is_published' => true,
+                ],
+                [
+                    'group_type' => 'patron_local',
+                    'sort_order' => 1,
+                    'name' => 'Evarist E. Ngalya (Mopao)',
+                    'role_sw' => 'Mlezi wa Ndani',
+                    'role_en' => 'Local Patron',
+                    'years_served' => null,
+                    'bio_sw' => 'Mlezi wa ndani wa TAPBPA anayeunga mkono maendeleo, nidhamu na ukuaji wa ngumi za kulipwa nchini Tanzania.',
+                    'bio_en' => 'Local Patron (Mlezi) supporting the growth, integrity, and advancement of professional boxing in Tanzania.',
+                    'photo_path' => 'profiles/patron-evarist-ngalya.jpg',
+                    'is_published' => true,
+                ],
+            ];
+
+            foreach ($profiles as $data) {
+                PublicProfile::updateOrCreate(
+                    [
+                        'group_type' => $data['group_type'],
+                        'sort_order' => $data['sort_order'],
+                    ],
+                    $data,
+                );
+            }
         }
     }
 }
