@@ -8,7 +8,7 @@
     <title>@yield('title', 'TAPBPA') | TAPBPA</title>
     <link rel="icon" type="image/png" href="{{ asset('images/tapbpa-logo.png') }}">
     <link rel="stylesheet" href="{{ asset('css/landing.css') }}?v=14">
-    <link rel="stylesheet" href="{{ asset('css/website.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/website.css') }}?v=5">
 </head>
 <body>
 

@@ -10,6 +10,7 @@ use App\Models\FeeType;
 use App\Models\GalleryItem;
 use App\Models\MemberProfile;
 use App\Models\NewsPost;
+use App\Models\PublicProfile;
 use App\Models\Setting;
 use App\Support\Home;
 use Illuminate\Http\RedirectResponse;
@@ -61,6 +62,14 @@ class WebsiteController extends Controller
             ? GalleryItem::published()->take(4)->get()
             : collect();
 
+        $chairman = Schema::hasTable('public_profiles')
+            ? (PublicProfile::where('is_published', true)
+                ->where('group_type', 'current_leader')
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->first())
+            : null;
+
         return view('website.home', array_merge($this->shared(), [
             'fees' => $fees,
             'registrationFee' => $fees->firstWhere('code', 'registration')?->amount,
@@ -68,6 +77,7 @@ class WebsiteController extends Controller
             'upcomingEvents' => $upcomingEvents,
             'latestNews' => $latestNews,
             'galleryPreview' => $galleryPreview,
+            'chairman' => $chairman,
         ]));
     }
 

@@ -122,6 +122,61 @@
     </section>
     @endif
 
+    @if ($chairman)
+    <!-- OFFICE OF THE CHAIRMAN (2026-2030) -->
+    <section class="sec-white chair-sec">
+        <div class="wrap">
+            <div class="chair-split">
+                <div class="chair-split__media">
+                    <div class="chair-split__frame">
+                        @if ($chairman->photoUrl())
+                            <img src="{{ $chairman->photoUrl() }}?v=2" alt="{{ $chairman->name }}">
+                        @endif
+                    </div>
+                    <div class="chair-split__caption">
+                        <span>{{ $isEn ? ($chairman->role_en ?: 'Chairman') : ($chairman->role_sw ?: 'Mwenyekiti') }}</span>
+                        <span>{{ $chairman->years_served ?: '2026–2030' }}</span>
+                    </div>
+                </div>
+
+                <div class="chair-split__body">
+                    <div>
+                        <span class="sec-head__kicker">
+                            {{ $isEn ? 'Office of the Chairman · 2026–2030' : 'Ofisi ya Mwenyekiti · 2026–2030' }}
+                        </span>
+                        <h2 class="chair-split__title">{{ $chairman->name }}</h2>
+                        <p class="chair-split__lead">
+                            {{ $isEn
+                                ? ($chairman->bio_en ?: 'Elected to lead the Tanzania Association of Professional Boxing Promoters and Agents (TAPBPA) for the 2026–2030 term, championing transparent governance, modern digital licensing, and stronger international pathways for Tanzanian professional boxing.')
+                                : ($chairman->bio_sw ?: 'Mwenyekiti mpya wa Chama cha Wakuzaji na Mawakala wa Ngumi za Kulipwa Tanzania (TAPBPA) kwa kipindi cha uongozi cha 2026–2030, akiongoza mageuzi ya uwazi, usajili na vibali vya kidijitali, na kukuza hadhi ya ngumi za kulipwa ndani na nje ya Tanzania.') }}
+                        </p>
+
+                        <div class="chair-meta">
+                            <div class="chair-meta__cell">
+                                <small>{{ $isEn ? 'Term of Office' : 'Kipindi cha Uongozi' }}</small>
+                                <strong>{{ $chairman->years_served ?: '2026–2030' }}</strong>
+                            </div>
+                            <div class="chair-meta__cell">
+                                <small>{{ $isEn ? 'Leadership Mandate' : 'Dhamana ya Uongozi' }}</small>
+                                <strong>{{ $isEn ? 'National Executive Committee' : 'Kamati Kuu ya Taifa · TAPBPA' }}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chair-split__actions">
+                        <a href="{{ route('site.leadership') }}" class="cta-link">
+                            {{ $isEn ? 'Meet the Leadership' : 'Kutana na Uongozi' }} {!! $arrow !!}
+                        </a>
+                        <a href="{{ route('site.about') }}" class="cta-link chair-split__link-muted">
+                            {{ $isEn ? 'About TAPBPA' : 'Kuhusu TAPBPA' }} {!! $arrow !!}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    @endif
+
     <!-- ABOUT & LIVE STATS -->
     <section class="sec-chalk">
         <div class="wrap">
