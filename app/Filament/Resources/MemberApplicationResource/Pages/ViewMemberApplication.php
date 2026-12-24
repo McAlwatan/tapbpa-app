@@ -61,6 +61,35 @@ class ViewMemberApplication extends ViewRecord
         );
 
         return [
+            Action::make('confirm_existing_register')
+                ->label(fn (): string => app()->getLocale() === 'en' ? 'Confirm Existing Member → Treasurer' : 'Thibitisha Mwanachama wa Zamani → Mweka Hazina')
+                ->icon('heroicon-o-identification')
+                ->color('info')
+                ->visible(fn (): bool => $canDecide() && $isReviewable() && (bool) $this->getRecord()->is_existing_member)
+                ->requiresConfirmation()
+                ->modalHeading(app()->getLocale() === 'en' ? 'Confirm on Old TAPBPA Register (Step 1 of 2)' : 'Thibitisha kwenye Rejista ya Zamani (Hatua 1 kati ya 2)')
+                ->modalDescription(app()->getLocale() === 'en'
+                    ? 'Confirm this applicant is an existing TAPBPA member. No 280,000 TZS invoice will be issued; it will be sent to Mweka Hazina to confirm prior payment and activate the account.'
+                    : 'Thibitisha mwombaji huyu ni mwanachama wa zamani wa TAPBPA. Hatatozwa TZS 280,000; ombi litatumwa kwa Mweka Hazina kuthibitisha malipo ya awali na kuwasha akaunti.')
+                ->form([
+                    Textarea::make('note')
+                        ->label(app()->getLocale() === 'en' ? 'Register verification note' : 'Maelezo ya uthibitisho wa rejista')
+                        ->required()
+                        ->rows(2)
+                        ->maxLength(500),
+                ])
+                ->action(function (array $data): void {
+                    abort_unless(auth()->user()->role->canReviewApplications(), 403);
+                    /** @var MemberProfile $profile */
+                    $profile = $this->getRecord();
+                    $profile->confirmExistingRegister(auth()->user(), $data['note'] ?? null);
+
+                    Notification::make()
+                        ->title(app()->getLocale() === 'en' ? 'Confirmed on register & sent to Mweka Hazina' : 'Imethibitishwa na kutumwa kwa Mweka Hazina')
+                        ->success()
+                        ->send();
+                }),
+
             Action::make('approve')
                 ->label(__('portal.review.approve'))
                 ->icon('heroicon-o-check-circle')

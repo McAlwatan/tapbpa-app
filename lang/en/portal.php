@@ -149,6 +149,7 @@ return [
         'needs_correction' => 'Needs corrections',
         'rejected' => 'Rejected',
         'approved' => 'Approved, awaiting payment',
+        'awaiting_treasurer_waiver' => 'Awaiting Treasurer confirmation (existing member)',
         'payment_pending' => 'Payment awaiting confirmation',
         'active' => 'Active member',
     ],

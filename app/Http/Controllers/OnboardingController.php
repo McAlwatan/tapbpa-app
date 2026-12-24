@@ -61,6 +61,9 @@ class OnboardingController extends Controller
                 'bmt_number' => $profile->bmt_number,
                 'region' => $profile->region,
                 'address' => $profile->address,
+                'is_existing_member' => (bool) $profile->is_existing_member,
+                'legacy_member_number' => $profile->legacy_member_number,
+                'legacy_joined_year' => $profile->legacy_joined_year,
             ],
             'rows' => $rows,
         ]);
@@ -84,6 +87,9 @@ class OnboardingController extends Controller
             'bmt_number' => ['nullable', 'string', 'max:60'],
             'region' => ['nullable', 'string', 'max:80'],
             'address' => ['nullable', 'string', 'max:255'],
+            'is_existing_member' => ['nullable', 'boolean'],
+            'legacy_member_number' => ['nullable', 'string', 'max:80'],
+            'legacy_joined_year' => ['nullable', 'string', 'max:10'],
         ];
         foreach ($types as $type) {
             $rules['documents.' . $type->id] = ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:8192'];

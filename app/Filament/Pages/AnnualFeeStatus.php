@@ -70,11 +70,17 @@ class AnnualFeeStatus extends Page implements HasTable
                     ->color('info'),
                 TextColumn::make('annual_status')
                     ->label(app()->getLocale() === 'en' ? "Status ({$fy})" : "Hali ({$fy})")
-                    ->state(fn (MemberProfile $record): string => in_array($record->user_id, $paidUserIds, true)
-                        ? (app()->getLocale() === 'en' ? 'Paid' : 'Amelipa')
-                        : (app()->getLocale() === 'en' ? 'Unpaid' : 'Hajalipa'))
+                    ->state(function (MemberProfile $record) use ($paidUserIds, $fy): string {
+                        if (in_array($record->user_id, $paidUserIds, true)) {
+                            return app()->getLocale() === 'en' ? 'Paid' : 'Amelipa';
+                        }
+                        if ($record->isCoveredForAnnualYear($fy)) {
+                            return app()->getLocale() === 'en' ? 'Paid (Covered)' : 'Amelipa (Ndani ya Mwaka)';
+                        }
+                        return app()->getLocale() === 'en' ? 'Unpaid' : 'Hajalipa';
+                    })
                     ->badge()
-                    ->color(fn (MemberProfile $record): string => in_array($record->user_id, $paidUserIds, true) ? 'success' : 'danger'),
+                    ->color(fn (MemberProfile $record): string => (in_array($record->user_id, $paidUserIds, true) || $record->isCoveredForAnnualYear($fy)) ? 'success' : 'danger'),
             ])
             ->defaultSort('id', 'desc');
     }

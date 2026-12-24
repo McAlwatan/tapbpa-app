@@ -53,7 +53,7 @@ class IssueAnnualInvoices extends Command
                 ->where('status', '!=', InvoiceStatus::Cancelled->value)
                 ->exists();
 
-            if ($exists) {
+            if ($exists || $profile->isCoveredForAnnualYear($fy)) {
                 $skipped++;
                 continue;
             }

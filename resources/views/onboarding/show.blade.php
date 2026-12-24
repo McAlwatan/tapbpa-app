@@ -50,6 +50,27 @@
         <form method="POST" action="{{ route('onboarding.save') }}" enctype="multipart/form-data" class="form form--grid" novalidate>
             @csrf
 
+                        <div class="field" style="grid-column: 1 / -1; padding: 14px 16px; border: 1px solid #d1d5db; background: #f8fafc;">
+                <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; font-weight:600;">
+                    <input type="checkbox" name="is_existing_member" value="1" {{ old('is_existing_member', $values['is_existing_member'] ?? false) ? 'checked' : '' }} style="width:auto; margin-top:3px;">
+                    <span>
+                        {{ app()->getLocale() === 'en'
+                            ? 'I am an existing TAPBPA member (already registered and paid 280,000 TZS before this system)'
+                            : 'Mimi ni mwanachama wa zamani wa TAPBPA (tayari nilishasajiliwa na kulipa TZS 280,000 kabla ya mfumo huu)' }}
+                    </span>
+                </label>
+                <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-top:12px;">
+                    <div>
+                        <label for="legacy_member_number" style="font-size:12px;">{{ app()->getLocale() === 'en' ? 'Old TAPBPA Number / Receipt Ref (optional)' : 'Namba ya Zamani / Risiti (hiari)' }}</label>
+                        <input id="legacy_member_number" name="legacy_member_number" type="text" value="{{ old('legacy_member_number', $values['legacy_member_number'] ?? '') }}" maxlength="80">
+                    </div>
+                    <div>
+                        <label for="legacy_joined_year" style="font-size:12px;">{{ app()->getLocale() === 'en' ? 'Year Joined (optional, e.g. 2024)' : 'Mwaka Uliojiunga (hiari, mf. 2024)' }}</label>
+                        <input id="legacy_joined_year" name="legacy_joined_year" type="text" value="{{ old('legacy_joined_year', $values['legacy_joined_year'] ?? '') }}" maxlength="10">
+                    </div>
+                </div>
+            </div>
+
             <div class="field">
                 <label for="brela_number">{{ __('portal.onboarding.brela') }}</label>
                 <input id="brela_number" name="brela_number" type="text" value="{{ old('brela_number', $values['brela_number']) }}" maxlength="60"

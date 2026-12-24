@@ -10,6 +10,7 @@ enum MemberStatus: string
     case Rejected = 'rejected';
     case Approved = 'approved';
     case PaymentPending = 'payment_pending';
+    case AwaitingTreasurerWaiver = 'awaiting_treasurer_waiver';
     case Active = 'active';
 
     /** The applicant can still change their details and documents. */
@@ -29,7 +30,7 @@ enum MemberStatus: string
         return match ($this) {
             self::Onboarding, self::NeedsCorrection, self::Rejected => 1,
             self::Submitted => 2,
-            self::Approved, self::PaymentPending => 3,
+            self::Approved, self::PaymentPending, self::AwaitingTreasurerWaiver => 3,
             self::Active => 4,
         };
     }

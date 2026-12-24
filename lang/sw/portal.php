@@ -149,6 +149,7 @@ return [
         'needs_correction' => 'Inahitaji marekebisho',
         'rejected' => 'Imekataliwa',
         'approved' => 'Imeidhinishwa, inasubiri malipo',
+        'awaiting_treasurer_waiver' => 'Inasubiri uthibitisho wa Mweka Hazina (mwanachama wa zamani)',
         'payment_pending' => 'Malipo yanasubiri uthibitisho',
         'active' => 'Mwanachama hai',
     ],
