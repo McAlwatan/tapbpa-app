@@ -9,6 +9,7 @@ use App\Http\Controllers\BoxerTripController;
 use App\Http\Controllers\FightPermitController;
 use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\InvoiceController;
+use App\Http\Controllers\PromoterFundController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\SupportController;
@@ -85,6 +86,7 @@ Route::post('/webhooks/clickpesa', ClickPesaWebhookController::class)->name('web
 
 // Member & finance invoice screens (Pay, ClickPesa USSD push, manual slip fallback, printable receipt).
 Route::middleware(['auth', EnsurePasswordChanged::class])->group(function () {
+    Route::post('/member/promoter-fund/pay', [PromoterFundController::class, 'startPayment'])->name('promoter-fund.pay');
     Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
     Route::post('/invoices/{invoice}/ussd', [InvoiceController::class, 'pushUssd'])->name('invoices.ussd');
     Route::post('/invoices/{invoice}/sandbox-pay', [InvoiceController::class, 'simulateSandboxPay'])->name('invoices.sandbox_pay');

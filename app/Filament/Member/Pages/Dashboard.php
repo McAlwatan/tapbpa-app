@@ -3,6 +3,8 @@
 namespace App\Filament\Member\Pages;
 
 use App\Enums\InvoiceStatus;
+use App\Enums\Role;
+use App\Models\FeeType;
 use App\Models\Invoice;
 use App\Models\MemberProfile;
 use App\Support\FinancialYear;
@@ -44,6 +46,9 @@ class Dashboard extends BaseDashboard
             'currentAnnualInvoice' => $currentAnnualInvoice,
             'unpaidInvoices' => $unpaidInvoices,
             'paidCount' => $paidCount,
+            'isPromoter' => $user->role === Role::Promoter,
+            'promoterFundAmount' => FeeType::amountFor('promoter_fund') ?? 1000000,
+            'promoterFundPaid' => $user->role === Role::Promoter && Invoice::where('user_id', $user->id)->where('invoice_type', 'promoter_fund')->where('financial_year', $fy)->where('status', InvoiceStatus::Paid->value)->exists(),
             'isEn' => app()->getLocale() === 'en',
         ];
     }

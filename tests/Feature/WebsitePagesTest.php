@@ -54,7 +54,7 @@ class WebsitePagesTest extends TestCase
         $this->get('/news')->assertOk()->assertSee('TAPBPA Launches Portal');
         $this->get('/news/'.$post->slug)->assertOk()->assertSee('Official announcement body text.');
         $this->get('/gallery')->assertOk()->assertSee('Ring Night Photo');
-        $this->get('/contact')->assertOk()->assertSee('Ngomati Street');
+        $this->get('/contact')->assertOk()->assertSee('Dar es Salaam');
         $this->get('/admin')->assertRedirect('/office');
     }
 

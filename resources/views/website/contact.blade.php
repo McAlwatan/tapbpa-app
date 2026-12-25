@@ -27,11 +27,19 @@
                 <div class="contact-info-list">
                     <div class="contact-info-row">
                         <small>{{ $isEn ? 'Physical Address' : 'Mahali ilipo Ofisi' }}</small>
-                        <p>Ngomati Street No. 6, Keko B, Temeke<br>Dar es Salaam, Tanzania</p>
+                        <p>Dar es Salaam, Tanzania</p>
                     </div>
                     <div class="contact-info-row">
                         <small>{{ $isEn ? 'Postal Address' : 'Sanduku la Posta' }}</small>
                         <p>P.O. Box 105880, Dar es Salaam (S.L.P. 105880)</p>
+                    </div>
+                    <div class="contact-info-row">
+                        <small>{{ $isEn ? 'Leadership Contacts' : 'Namba za Viongozi Wakuu' }}</small>
+                        <p style="line-height:1.8;">
+                            <strong>{{ $isEn ? 'Chairman (Mwenyekiti)' : 'Mwenyekiti' }} — SAMWEL SUMWA:</strong> <a href="tel:+255784783628" style="color:var(--blue); text-decoration:none;">+255 784 783 628</a><br>
+                            <strong>{{ $isEn ? 'Secretary General (Katibu Mkuu)' : 'Katibu Mkuu' }} — PRISCILLA MOLLEL:</strong> <a href="tel:+255692903810" style="color:var(--blue); text-decoration:none;">+255 692 903 810</a><br>
+                            <strong>{{ $isEn ? 'Treasurer (Mweka Hazina)' : 'Mweka Hazina' }} — ABDUL SALIM:</strong> <a href="tel:+255719762606" style="color:var(--blue); text-decoration:none;">+255 719 762 606</a>
+                        </p>
                     </div>
                     <div class="contact-info-row">
                         <small>{{ $isEn ? 'Registration' : 'Usajili Rasmi' }}</small>

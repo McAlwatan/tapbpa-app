@@ -38,7 +38,7 @@
             </div>
             <div class="hero__index-cell">
                 <small>02 / {{ $isEn ? 'SECRETARIAT' : 'MAKAO MAKUU' }}</small>
-                <span>Keko B, Dar es Salaam</span>
+                <span>Dar es Salaam, Tanzania</span>
             </div>
             @if ($featuredEvent)
             <a href="{{ route('site.events.show', $featuredEvent) }}" class="hero__index-cell">

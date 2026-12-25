@@ -8,3 +8,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 \Illuminate\Support\Facades\Schedule::command('tapbpa:issue-annual-invoices')->yearlyOn(7, 1, '00:15');
+\Illuminate\Support\Facades\Schedule::command('tapbpa:issue-promoter-fund')->yearlyOn(7, 1, '00:20');

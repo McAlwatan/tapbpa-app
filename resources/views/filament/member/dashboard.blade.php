@@ -35,6 +35,39 @@
             @endif
         </div>
 
+        {{-- 1B. PROMOTER FUND (MFUKO — TZS 1,000,000/YR, PROMOTERS ONLY) --}}
+        @if ($isPromoter)
+        <div style="border:1px solid {{ $promoterFundPaid ? '#16a34a' : '#1f6ccc' }}; background:{{ $promoterFundPaid ? '#f0fdf4' : '#eff6ff' }}; padding:18px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+            <div>
+                <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:{{ $promoterFundPaid ? '#15803d' : '#1f6ccc' }};">
+                    {{ $isEn ? "Promoter Fund (Mfuko) · {$fy}" : "Mfuko wa Mapromota · {$fy}" }}
+                </div>
+                <div style="font-size:18px; font-weight:700; color:#111827; margin-top:4px;">
+                    @if ($promoterFundPaid)
+                        {{ $isEn ? 'Promoter Fund Paid (TZS ' . number_format($promoterFundAmount) . ')' : 'Mfuko wa Mapromota Umelipwa (TZS ' . number_format($promoterFundAmount) . ')' }}
+                    @else
+                        {{ $isEn ? 'Promoter Fund Contribution: TZS ' . number_format($promoterFundAmount) . ' / yr' : 'Mchango wa Mfuko wa Mapromota: TZS ' . number_format($promoterFundAmount) . ' / mwaka' }}
+                    @endif
+                </div>
+                <div style="font-size:13px; color:#374151; margin-top:4px;">
+                    <a href="/member/promoter-fund-status" style="color:#1f6ccc; font-weight:600; text-decoration:none;">
+                        {{ $isEn ? 'View Promoter Fund Paid / Unpaid List →' : 'Tazama Orodha ya Mapromota Waliolipa Mfuko →' }}
+                    </a>
+                </div>
+            </div>
+
+            @if (! $promoterFundPaid)
+                <form method="POST" action="{{ route('promoter-fund.pay') }}">
+                    @csrf
+                    <button type="submit"
+                            style="background:#0f0f0f; color:#ffffff; border:none; padding:12px 20px; font-weight:700; font-size:13px; cursor:pointer;">
+                        {{ $isEn ? 'Pay Promoter Fund (TZS ' . number_format($promoterFundAmount) . ') →' : 'Lipa Mfuko Sasa (TZS ' . number_format($promoterFundAmount) . ') →' }}
+                    </button>
+                </form>
+            @endif
+        </div>
+        @endif
+
         {{-- 2. OPEN / UNPAID INVOICES CENTER --}}
         <div style="border:1px solid #e5e7eb; background:#ffffff; padding:20px 22px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
